@@ -31,12 +31,15 @@
   .fundo { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000; }
   .fundo video { position: absolute; inset: 0; margin: auto; display: block; object-fit: contain;
     width: min(100%, 540px * 1.35); height: min(100%, 960px * 1.35);
-    -webkit-mask-image: radial-gradient(closest-side, #000 93%, transparent);
-            mask-image: radial-gradient(closest-side, #000 93%, transparent); }
+    /* degradê longo nos quatro lados: a borda do vídeo some no preto */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+                        linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent),
+                        linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+            mask-composite: intersect; }
   @media (min-aspect-ratio: 1/1) {
-    /* no vídeo deitado o Rio fica à direita do centro (o Centro e Niterói puxam): compensa */
-    .fundo video { width: min(100%, 1280px); height: min(100%, 720px);
-      transform: translateX(calc(-0.08 * min(100vw, 1280px))); }
+    .fundo video { width: min(100%, 1280px); height: min(100%, 720px); }
   }
   .fundo::after { content: ""; position: absolute; inset: 0;
     background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%);
