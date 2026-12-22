@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Percursos</title>
+<meta name="description" content="Percursos — Desculpe interromper o silêncio da sua viagem. Exposição Ressonâncias Poéticas, Meta Gallery.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Percursos">
+<meta property="og:description" content="Desculpe interromper o silêncio da sua viagem.">
+<meta property="og:image" content="midia/compartilhar.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23111'/%3E%3Ccircle cx='5' cy='8' r='2' fill='%23ffaa46'/%3E%3Ccircle cx='11' cy='8' r='2' fill='%23ffaa46'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="midia/mapa.jpg">
+<style>
+  :root {
+    --ambar: #ffaa46;
+    --creme: #ffeed6;
+    --texto: #e9e2d6;
+    --apagado: #b9b1a4;
+    --fundo: #050505;
+    --serifa: "Sitka Text", "Sitka", Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif;
+    --sans: "Bahnschrift", "DIN Alternate", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fundo); color: var(--texto); }
+  body { font-family: var(--serifa); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  /* fundo: o mapa das linhas, igual ao standby */
+  .fundo { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000 url("midia/mapa.jpg") center / cover no-repeat; }
+  .fundo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (min-aspect-ratio: 1/1) { .fundo { background-image: url("midia/mapa_deitado.jpg"); } }
+  .fundo::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%);
+    transition: background .8s ease; }
+  body.lendo .fundo::after { background: rgba(0,0,0,.72); }
+  body.lendo .fundo video { filter: blur(6px); transform: scale(1.04); }
+  .fundo video { transition: filter .8s ease, transform .8s ease; }
+
+  /* botão do canto */
+  .canto { position: fixed; z-index: 3; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
+    font: 600 13px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+    color: var(--creme); background: rgba(10,10,10,.55); border: 1px solid rgba(255,238,214,.28);
+    border-radius: 999px; padding: 11px 16px 10px; cursor: pointer;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .canto:hover, .canto:focus-visible { border-color: var(--ambar); color: #fff; outline: none; }
+
+  /* capa: o letreiro */
+  .capa { position: relative; z-index: 1; isolation: isolate; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+    transition: opacity .6s ease, transform .6s ease; }
+  body.lendo .capa { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+  .painel { width: min(90vw, 760px); position: relative; }
+  .painel::before { content: ""; position: absolute; inset: -60% -12%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0,0,0,.78), rgba(0,0,0,.45) 55%, rgba(0,0,0,0)); }
+  .painel canvas { width: 100%; height: auto; display: block; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* sobre */
+  .sobre { position: fixed; inset: 0; z-index: 2; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+  body.lendo .sobre { opacity: 1; visibility: visible; transition: opacity .6s ease .15s, visibility 0s; }
+  .coluna { max-width: 36rem; margin: 0 auto; padding: calc(84px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom)); }
+  .coluna h1 { font: 600 clamp(34px, 9vw, 52px)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ambar); margin: 0 0 14px; text-shadow: 0 0 18px rgba(255,170,70,.35); }
+  .subtitulo { font-size: clamp(20px, 5.4vw, 26px); line-height: 1.3; color: var(--creme); margin: 0 0 40px; }
+  .coluna p { font-size: 18px; line-height: 1.65; margin: 0 0 1.1em; }
+  .coluna h2 { font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ambar);
+    margin: 48px 0 16px; }
+  .bloco { border-top: 1px solid rgba(255,238,214,.16); padding-top: 4px; }
+  .ficha { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 16px; line-height: 1.45; }
+  .ficha dt { color: var(--apagado); font-family: var(--sans); font-size: 13px; letter-spacing: .06em; padding-top: 2px; }
+  .ficha dd { margin: 0; }
+  .expo p { margin: 0 0 .35em; }
+  .expo .nome { font-size: 22px; color: var(--creme); }
+  .pendente { color: #ff9e9e; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { .fundo video { display: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="fundo" aria-hidden="true">
+    <video id="mapa" muted playsinline loop autoplay preload="auto"></video>
+  </div>
+
+  <button class="canto" id="alternar" type="button" aria-expanded="false" aria-controls="sobre">Sobre</button>
+
+  <main class="capa" id="capa">
+    <h1 class="so-leitor">Percursos</h1>
+    <div class="painel"><canvas id="letreiro" aria-hidden="true"></canvas></div>
+  </main>
+
+  <section class="sobre" id="sobre" aria-label="Sobre a obra" tabindex="-1">
+    <div class="coluna">
+      <h1>Percursos</h1>
+      <p class="subtitulo">Desculpe interromper o silêncio da sua viagem</p>
+
+      <!-- TEXTO DA OBRA: cada parágrafo num <p> -->
+      <p>A instalação física propõe uma experiência multimídia a partir dos caminhos percorridos pelos transportes públicos do Rio de Janeiro, tomando o som e a imagem como elementos de investigação da paisagem urbana e de suas memórias. A proposta parte da observação de que os deslocamentos cotidianos, embora frequentemente experimentados de maneira automática, são atravessados por uma multiplicidade de estímulos sonoros e visuais que participam da construção das relações individuais e coletivas com a cidade.</p>
+
+      <div class="bloco expo">
+        <h2>Exposição</h2>
+        <p class="nome">Ressonâncias Poéticas</p>
+        <p>Meta Gallery</p>
+        <p>Rua do Mercado, 11 · Rio de Janeiro</p>
+        <p>19 de dezembro de 2026 a 19 de janeiro de 2027</p>
+      </div>
+
+      <div class="bloco">
+        <h2>Ficha técnica</h2>
+        <!-- FICHA TÉCNICA: um par <dt>função</dt><dd>nomes</dd> por linha -->
+        <dl class="ficha">
+          <dt>Concepção e montagem</dt><dd>Cassiane Lima, Murillo Bazilio, Seis Souza e Marcello Magdaleno</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+<script>
+/* ---------------- letreiro de ônibus: matriz de LEDs ---------------- */
+const GLIFOS = {
+  P: ["11110","10001","10001","11110","10000","10000","10000"],
+  E: ["11111","10000","10000","11110","10000","10000","11111"],
+  R: ["11110","10001","10001","11110","10100","10010","10001"],
+  C: ["01110","10001","10000","10000","10000","10001","01110"],
+  U: ["10001","10001","10001","10001","10001","10001","01110"],
+  S: ["01111","10000","10000","01110","00001","00001","11110"],
+  O: ["01110","10001","10001","10001","10001","10001","01110"],
+  " ": ["00000","00000","00000","00000","00000","00000","00000"],
+};
+const TEXTO = "PERCURSOS", MARGEM = 2, LINHAS = 7 + MARGEM * 2;
+const colunasTexto = TEXTO.length * 6 - 1, COLUNAS = colunasTexto + MARGEM * 2;
+const acesos = new Set();
+[...TEXTO].forEach((ch, k) => GLIFOS[ch].forEach((linha, j) => [...linha].forEach((b, i) => {
+  if (b === "1") acesos.add((MARGEM + j) * COLUNAS + MARGEM + k * 6 + i);
+})));
+
+const cv = document.getElementById("letreiro"), ctx = cv.getContext("2d");
+let passo = 10, inicio = performance.now();
+function medir() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const larg = cv.clientWidth || cv.parentElement.clientWidth;
+  passo = larg / COLUNAS;
+  cv.width = Math.round(larg * dpr); cv.height = Math.round(passo * LINHAS * dpr);
+  cv.style.height = (passo * LINHAS) + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function desenhar(t) {
+  const s = (t - inicio) / 1000;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const r = passo * 0.36;
+  for (let j = 0; j < LINHAS; j++) for (let i = 0; i < COLUNAS; i++) {
+    const x = (i + .5) * passo, y = (j + .5) * passo, id = j * COLUNAS + i;
+    // acende coluna a coluna (como o painel trocando de destino) e depois respira devagar
+    const chegou = Math.min(1, Math.max(0, (s * 26 - i) / 3));
+    let luz = acesos.has(id) ? chegou * (0.88 + 0.12 * Math.sin(s * 1.3 + i * 0.05)) : 0;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    if (luz > 0.02) {
+      ctx.shadowColor = "rgba(255,150,40," + (0.8 * luz) + ")"; ctx.shadowBlur = passo * 1.1;
+      ctx.fillStyle = "rgba(255," + Math.round(150 + 40 * luz) + "," + Math.round(50 + 30 * luz) + "," + (0.25 + 0.75 * luz) + ")";
+      ctx.fill();
+    }
+  }
+  ctx.shadowBlur = 0;
+  if (!document.body.classList.contains("lendo")) requestAnimationFrame(desenhar);
+}
+medir(); requestAnimationFrame(desenhar);
+window.addEventListener("resize", medir);
+
+/* ---------------- capa <-> sobre ---------------- */
+const botao = document.getElementById("alternar"), sobre = document.getElementById("sobre");
+function abrir(lendo, empurrar = true) {
+  document.body.classList.toggle("lendo", lendo);
+  botao.textContent = lendo ? "Fechar" : "Sobre";
+  botao.setAttribute("aria-expanded", String(lendo));
+  if (lendo) { sobre.scrollTop = 0; sobre.focus({ preventScroll: true }); }
+  else { inicio = performance.now(); requestAnimationFrame(desenhar); }
+  if (empurrar) history[lendo ? "pushState" : "replaceState"](null, "", lendo ? "#sobre" : location.pathname);
+}
+botao.addEventListener("click", () => abrir(!document.body.classList.contains("lendo")));
+window.addEventListener("popstate", () => abrir(location.hash === "#sobre", false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("lendo")) abrir(false); });
+if (location.hash === "#sobre") abrir(true, false);
+
+/* fundo: mapa em pé no celular, deitado (norte para cima) em tela larga */
+const video = document.getElementById("mapa"), largo = matchMedia("(min-aspect-ratio: 1/1)");
+function escolherVideo() {
+  const nome = largo.matches ? "mapa_deitado" : "mapa";
+  if (video.dataset.nome === nome) return;
+  video.dataset.nome = nome;
+  video.poster = "midia/" + nome + ".jpg";
+  video.src = "midia/" + nome + ".mp4";
+  // alguns celulares em modo economia não dão play sozinhos: fica a imagem parada
+  video.play && video.play().catch(() => {});
+}
+escolherVideo();
+largo.addEventListener ? largo.addEventListener("change", escolherVideo) : largo.addListener(escolherVideo);
+</script>
+</body>
+</html>
