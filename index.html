@@ -38,12 +38,11 @@
   .fundo video { transition: filter .8s ease, transform .8s ease; }
 
   /* botão do canto */
-  .canto { position: fixed; z-index: 3; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
-    font: 600 13px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
-    color: var(--creme); background: rgba(10,10,10,.55); border: 1px solid rgba(255,238,214,.28);
-    border-radius: 999px; padding: 11px 16px 10px; cursor: pointer;
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .canto:hover, .canto:focus-visible { border-color: var(--ambar); color: #fff; outline: none; }
+  .canto { position: fixed; z-index: 3; top: max(18px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right));
+    font: 500 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase;
+    color: rgba(255,238,214,.72); background: none; border: 0; padding: 8px 0; cursor: pointer;
+    text-shadow: 0 0 10px rgba(0,0,0,.9); transition: color .3s ease; }
+  .canto:hover, .canto:focus-visible { color: var(--ambar); outline: none; }
 
   /* capa: o letreiro */
   .capa { position: relative; z-index: 1; isolation: isolate; min-height: 100svh; display: grid; place-items: center; padding: 24px;
